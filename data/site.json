@@ -1,0 +1,127 @@
+{
+  "devices": [
+    {
+      "id": "north",
+      "wire": "legacy",
+      "channel": "voice",
+      "idle": [
+        14,
+        1,
+        2,
+        0
+      ],
+      "fields": "语音码、方向、可听区、是否已播",
+      "writable": true,
+      "clockOffset": 65523,
+      "clockErrorSeconds": 2
+    },
+    {
+      "id": "south",
+      "wire": "modern",
+      "channel": "voice",
+      "idle": [
+        21,
+        2,
+        2,
+        3
+      ],
+      "fields": "语音码、方向、可听区、等待触发的相位",
+      "writable": true,
+      "clockOffset": 65528,
+      "clockErrorSeconds": 3
+    },
+    {
+      "id": "phase",
+      "wire": "modern",
+      "channel": "beat",
+      "idle": [
+        2,
+        1,
+        8,
+        0
+      ],
+      "fields": "相位、是否放行、剩余秒、维护记号",
+      "writable": false,
+      "clockOffset": 65533,
+      "clockErrorSeconds": 2
+    },
+    {
+      "id": "ear",
+      "wire": "modern",
+      "channel": "heard",
+      "idle": [
+        14,
+        1,
+        2,
+        66
+      ],
+      "fields": "实际听见的语音码、方向、听区、声强",
+      "writable": false,
+      "clockOffset": 2,
+      "clockErrorSeconds": 3
+    }
+  ],
+  "links": [
+    [
+      "clinic",
+      "island-a",
+      13,
+      21
+    ],
+    [
+      "island-a",
+      "market",
+      11,
+      17
+    ],
+    [
+      "island-a",
+      "island-b",
+      6,
+      10
+    ]
+  ],
+  "listeningZones": {
+    "north": [
+      1,
+      2
+    ],
+    "south": [
+      2,
+      3
+    ]
+  },
+  "oldMuteSeconds": [
+    4,
+    8
+  ],
+  "phases": {
+    "1": "clinic-island-a",
+    "2": "island-a-market",
+    "3": "island-b-market"
+  },
+  "messages": {
+    "14": "往安全岛",
+    "19": "往集市",
+    "21": "从岛背面去集市"
+  },
+  "obstructions": [
+    {
+      "at": 42,
+      "edge": "island-a-market",
+      "state": "closed"
+    }
+  ],
+  "audibilityMinimum": 56,
+  "phaseClockErrorSeconds": 2,
+  "waitingIsland": {
+    "island-a": [
+      18,
+      47
+    ],
+    "island-b": [
+      44,
+      92
+    ]
+  }
+}

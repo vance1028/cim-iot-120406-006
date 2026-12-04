@@ -1,0 +1,196 @@
+{
+  "observations": [
+    {
+      "device": "phase",
+      "sequence": 1,
+      "referenceAt": 0,
+      "receivedAt": 1,
+      "boot": 1,
+      "tick": 65533,
+      "channel": "beat",
+      "values": [
+        1,
+        1,
+        20,
+        0
+      ]
+    },
+    {
+      "device": "north",
+      "sequence": 1,
+      "referenceAt": 6,
+      "receivedAt": 7,
+      "boot": 1,
+      "tick": 65529,
+      "channel": "voice",
+      "values": [
+        14,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "device": "ear",
+      "sequence": 1,
+      "referenceAt": 11,
+      "receivedAt": 12,
+      "boot": 1,
+      "tick": 13,
+      "channel": "heard",
+      "values": [
+        14,
+        1,
+        2,
+        66
+      ]
+    },
+    {
+      "device": "phase",
+      "sequence": 2,
+      "referenceAt": 24,
+      "receivedAt": 26,
+      "boot": 1,
+      "tick": 21,
+      "channel": "beat",
+      "values": [
+        2,
+        1,
+        17,
+        0
+      ]
+    },
+    {
+      "device": "south",
+      "sequence": 1,
+      "referenceAt": 28,
+      "receivedAt": 29,
+      "boot": 1,
+      "tick": 20,
+      "channel": "voice",
+      "values": [
+        19,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "device": "phase",
+      "sequence": 3,
+      "referenceAt": 42,
+      "receivedAt": 42,
+      "boot": 1,
+      "tick": 39,
+      "channel": "beat",
+      "values": [
+        3,
+        0,
+        16,
+        1
+      ]
+    },
+    {
+      "device": "ear",
+      "sequence": 2,
+      "referenceAt": 51,
+      "receivedAt": 53,
+      "boot": 1,
+      "tick": 53,
+      "channel": "heard",
+      "values": [
+        19,
+        1,
+        2,
+        61
+      ]
+    },
+    {
+      "device": "south",
+      "sequence": 2,
+      "referenceAt": 61,
+      "receivedAt": 63,
+      "boot": 1,
+      "tick": 53,
+      "channel": "voice",
+      "values": [
+        21,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "device": "phase",
+      "sequence": 4,
+      "referenceAt": 68,
+      "receivedAt": 69,
+      "boot": 1,
+      "tick": 65,
+      "channel": "beat",
+      "values": [
+        3,
+        1,
+        20,
+        0
+      ]
+    },
+    {
+      "device": "ear",
+      "sequence": 3,
+      "referenceAt": 73,
+      "receivedAt": 73,
+      "boot": 1,
+      "tick": 75,
+      "channel": "heard",
+      "values": [
+        21,
+        2,
+        2,
+        68
+      ]
+    },
+    {
+      "device": "north",
+      "sequence": 1,
+      "referenceAt": 6,
+      "receivedAt": 80,
+      "boot": 1,
+      "tick": 65529,
+      "channel": "voice",
+      "values": [
+        14,
+        1,
+        2,
+        1
+      ],
+      "relay": "standby"
+    }
+  ],
+  "requests": [
+    {
+      "id": "initial-cross",
+      "at": 6,
+      "from": "clinic",
+      "to": "market",
+      "minimumSeconds": 32
+    },
+    {
+      "id": "detour",
+      "at": 40,
+      "segments": [
+        "clinic-island-a",
+        "island-b-market"
+      ],
+      "validAfter": 55
+    },
+    {
+      "id": "alternative",
+      "at": 45,
+      "segments": [
+        "island-b-market"
+      ],
+      "validAfter": 62
+    }
+  ]
+}
