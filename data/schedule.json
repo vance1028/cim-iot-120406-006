@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "timeBase": "班始后的参考秒（独立工程时钟）",
+  "announcementDurationSeconds": {
+    "0": 2,
+    "14": 6,
+    "19": 7,
+    "21": 7
+  },
+  "captureReactionSeconds": 1,
+  "acousticProofDelaySeconds": 3,
+  "legacySwitchSilentGap": [4, 8],
+  "sharedZoneDrainSeconds": 7,
+  "phaseSchedule": [
+    { "phase": 1, "release": 1, "maintenance": 0, "start": -4, "end": 20, "note": "班始时相位1正在放行；t=0 节拍报剩余20秒" },
+    { "phase": 2, "release": 1, "maintenance": 0, "start": 24, "end": 41, "note": "t=24 节拍报剩余17秒" },
+    { "phase": 3, "release": 0, "maintenance": 1, "start": 42, "end": 58, "note": "围挡维护/换路准备，相位3不放行；t=42 节拍 [3,0,16,1]" },
+    { "phase": 3, "release": 1, "maintenance": 0, "start": 68, "end": 88, "note": "调整后半段首次正确放行；t=68 节拍 [3,1,20,0]" },
+    { "phase": 1, "release": 1, "maintenance": 0, "start": 90, "end": 108, "note": "验收演练周期：首半段（诊所-安全岛A）" },
+    { "phase": 2, "release": 1, "maintenance": 0, "start": 111, "end": 127, "note": "控制柜仍按旧相位运行，但 island-a-market 已围挡封闭" },
+    { "phase": 3, "release": 1, "maintenance": 0, "start": 130, "end": 150, "note": "验收演练周期：调整后半段（岛背面B-集市）" },
+    { "phase": 1, "release": 1, "maintenance": 0, "start": 153, "end": 171, "note": "下一轮" }
+  ],
+  "segmentPlan": {
+    "clinic-island-a": {
+      "segment": "clinic-island-a",
+      "phase": 1,
+      "from": "clinic",
+      "to": "island-a",
+      "device": "north",
+      "wire": "legacy",
+      "slotModel": "single-active",
+      "code": 14,
+      "direction": 1,
+      "zone": 2,
+      "word": "往安全岛",
+      "contact": "phase-1",
+      "zones": [1, 2],
+      "firstHalf": true
+    },
+    "island-a-market": {
+      "segment": "island-a-market",
+      "phase": 2,
+      "from": "island-a",
+      "to": "market",
+      "device": "south",
+      "wire": "modern",
+      "slotModel": "active",
+      "code": 19,
+      "direction": 1,
+      "zone": 2,
+      "word": "往集市",
+      "contact": "phase-2",
+      "zones": [2, 3],
+      "obstruction": { "at": 42, "edge": "island-a-market", "state": "closed", "reason": "临时围挡" }
+    },
+    "island-b-market": {
+      "segment": "island-b-market",
+      "phase": 3,
+      "from": "island-b",
+      "to": "market",
+      "device": "south",
+      "wire": "modern",
+      "slotModel": "pending-then-active",
+      "code": 21,
+      "direction": 2,
+      "zone": 2,
+      "word": "从岛背面去集市",
+      "contact": "phase-3",
+      "zones": [2, 3],
+      "adjusted": true,
+      "note": "围挡后先过半段的下站点挪到安全岛背面 island-b；行人经 island-a->island-b 步行6-10秒转接"
+    }
+  },
+  "walkConnectors": [
+    { "from": "clinic", "to": "island-a", "minSeconds": 13, "maxSeconds": 21, "segment": "clinic-island-a" },
+    { "from": "island-a", "to": "market", "minSeconds": 11, "maxSeconds": 17, "segment": "island-a-market" },
+    { "from": "island-a", "to": "island-b", "minSeconds": 6, "maxSeconds": 10, "connector": true, "note": "绕安全岛背面到调整后的按钮站" }
+  ]
+}

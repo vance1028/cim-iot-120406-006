@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "device": "node bench/device.mjs",
+    "accept": "node bin/accept.mjs",
+    "serve": "node bin/server.mjs",
     "test": "node --test"
   },
   "engines": {
